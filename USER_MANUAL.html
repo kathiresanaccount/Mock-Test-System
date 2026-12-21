@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Manual | Online Test Management System</title>
+<style>
+    :root { color-scheme: light; --ink: #17243b; --muted: #52627a; --blue: #185adb; --pale: #eef4ff; --line: #dce4ef; --green: #157347; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf1f6; color: var(--ink); font: 15px/1.55 "Segoe UI", Arial, sans-serif; }
+    main { max-width: 860px; margin: 28px auto; padding: 54px 64px; background: white; box-shadow: 0 8px 32px #17243b18; }
+    h1, h2, h3 { line-height: 1.2; color: var(--ink); }
+    h1 { font-size: 34px; margin: 8px 0 12px; }
+    h2 { font-size: 23px; margin: 30px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 17px; margin: 20px 0 7px; }
+    p { margin: 8px 0 12px; }
+    li { margin: 6px 0; padding-left: 3px; }
+    ol, ul { padding-left: 24px; }
+    .eyebrow { color: var(--blue); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+    .subtitle { color: var(--muted); font-size: 18px; }
+    .hero { border-bottom: 3px solid var(--blue); padding-bottom: 24px; margin-bottom: 22px; }
+    .callout { margin: 14px 0; padding: 13px 16px; background: var(--pale); border-left: 4px solid var(--blue); border-radius: 4px; }
+    .warning { background: #fff7e6; border-left-color: #bd7800; }
+    .step { color: var(--blue); font-weight: 700; }
+    code { font: 13px Consolas, "Courier New", monospace; background: #f0f3f8; padding: 2px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 13px 15px; background: #f0f3f8; border: 1px solid var(--line); border-radius: 5px; font: 12px/1.5 Consolas, "Courier New", monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: 9px 11px; }
+    th { background: var(--pale); }
+    .small { color: var(--muted); font-size: 13px; }
+    .page-break { break-before: page; }
+    footer { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 12px; color: var(--muted); font-size: 12px; }
+    @media print {
+        @page { size: A4; margin: 17mm 17mm 18mm; }
+        body { background: white; font-size: 10.5pt; }
+        main { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+        h2 { break-after: avoid; }
+        h3 { break-after: avoid; }
+        li, tr, .callout { break-inside: avoid; }
+        a { color: inherit; text-decoration: none; }
+        footer { position: running(footer); }
+    }
+</style>
+</head>
+<body>
+<main>
+    <header class="hero">
+        <div class="eyebrow">Getting started and daily use</div>
+        <h1>Online Test Management System</h1>
+        <p class="subtitle">Step-by-step user manual</p>
+        <p><strong>Local address:</strong> <code>http://localhost/online_test/</code><br>
+        <strong>For:</strong> Administrators and students using the XAMPP installation</p>
+    </header>
+
+    <h2>1. What you need</h2>
+    <ul>
+        <li>A Windows computer with XAMPP installed.</li>
+        <li>The application folder at <code>C:\xampp\htdocs\online_test</code>.</li>
+        <li>Apache and MySQL (MariaDB) started in the XAMPP Control Panel.</li>
+        <li>A modern browser with JavaScript and cookies enabled.</li>
+    </ul>
+    <div class="callout"><strong>Important:</strong> This manual is for the independent PHP application in the <code>online_test</code> folder. It does not use or modify any other project.</div>
+
+    <h2>2. Start the application</h2>
+    <ol>
+        <li>Open the <strong>XAMPP Control Panel</strong>.</li>
+        <li>Click <strong>Start</strong> beside <strong>Apache</strong>.</li>
+        <li>Click <strong>Start</strong> beside <strong>MySQL</strong>.</li>
+        <li>Confirm that both services show as running.</li>
+        <li>Open <code>http://localhost/online_test/</code> in your browser.</li>
+    </ol>
+    <p>The home page links to separate <code>/student/login.php</code> and <code>/admin/login.php</code> pages. Students can register from the site; administrator accounts are created separately and securely.</p>
+
+    <h2>3. Set up the database (first installation only)</h2>
+    <ol>
+        <li>Open <code>http://localhost/phpmyadmin/</code>.</li>
+        <li>Select the <strong>Import</strong> tab.</li>
+        <li>Choose <code>C:\xampp\htdocs\online_test\database\online_test.sql</code>.</li>
+        <li>Click <strong>Import</strong> (or <strong>Go</strong>) and wait for the success message.</li>
+        <li>Back up the database, then import both <code>C:\xampp\htdocs\online_test\database\migrations\20261027_role_review_import.sql</code> and <code>C:\xampp\htdocs\online_test\database\migrations\20261027_audited_score_adjustments.sql</code> once. They add review/report and audited score correction structures without deleting existing data.</li>
+        <li>The script creates the <code>online_test_db</code> database and required tables. It does not create a default administrator or include a default password.</li>
+    </ol>
+    <p>For a fresh local XAMPP installation, the connection defaults are host <code>127.0.0.1</code>, database <code>online_test_db</code>, user <code>root</code>, and an empty password. If your MySQL credentials differ, update <code>config\database.php</code> or use the documented <code>ONLINE_TEST_DB_*</code> environment variables.</p>
+
+    <h2>4. Create the first administrator</h2>
+    <ol>
+        <li>Open an interactive PowerShell window (not a browser).</li>
+        <li>Run this command:
+            <pre>C:\xampp\php\php.exe C:\xampp\htdocs\online_test\bin\create_admin.php</pre>
+        </li>
+        <li>Enter the administrator's name and email address.</li>
+        <li>At the password prompt, enter a strong password of at least 12 characters. The password is not displayed while typing.</li>
+        <li>When the command confirms that the administrator was created, open <code>http://localhost/online_test/admin/login.php</code> and sign in with those details.</li>
+    </ol>
+    <div class="callout warning"><strong>Keep the administrator password private.</strong> Passwords are stored as password hashes. Do not share the database or use an empty MySQL password on an internet-facing server.</div>
+
+    <div class="page-break"></div>
+    <h2>5. Administrator: create and publish an assessment</h2>
+    <ol>
+        <li>Sign in using the administrator account.</li>
+        <li>From the dashboard, select <strong>Create an assessment</strong> or open <strong>Manage assessments</strong>.</li>
+        <li>Complete the draft form:
+            <ul>
+                <li><strong>Title</strong> and <strong>description/instructions</strong>.</li>
+                <li><strong>Duration</strong> in minutes; decimals are supported (16.25 minutes is 16 minutes 15 seconds).</li>
+                <li><strong>Total marks</strong> and <strong>pass percentage</strong>.</li>
+                <li><strong>Question count</strong> and the allowed <strong>attempt limit</strong>.</li>
+                <li>Optional start and end availability dates.</li>
+            </ul>
+        </li>
+        <li>Save the assessment as a <strong>Draft</strong>.</li>
+        <li>Open its question manager and add each multiple-choice question. Enter the question, all four options (A-D), the correct option, optional explanation, marks, and question order.</li>
+        <li>Repeat until the number of questions exactly matches the configured question count.</li>
+        <li>Check that the sum of question marks equals the assessment's total marks.</li>
+        <li>Edit the assessment, set its status to <strong>Published</strong>, and save.</li>
+    </ol>
+    <div class="callout">The assessment cannot be published unless its question count and marks are valid. Once a student has started an attempt, its questions are locked to protect existing results.</div>
+
+    <h3>Manage students and results</h3>
+    <ul>
+        <li>Open <strong>Manage students</strong> to search for student accounts and activate or deactivate them.</li>
+        <li>Open <strong>Results</strong> to search, filter, and review submitted attempts and their scores.</li>
+        <li>The dashboard shows assessment, student, question, and attempt totals, plus recent activity.</li>
+    </ul>
+
+    <h2>6. Student: register and sign in</h2>
+    <ol>
+        <li>Open <code>http://localhost/online_test/student/register.php</code> or select <strong>Create a student account</strong> on the home page.</li>
+        <li>Enter your name, a valid email address, and a password of at least 12 characters. Confirm the password and submit.</li>
+        <li>Open <code>http://localhost/online_test/student/login.php</code> and log in using the new account. Admin and student sign-in pages are separate.</li>
+        <li>Your dashboard lists published assessments, including tests scheduled to open later, and recent attempts.</li>
+    </ol>
+
+    <h2>7. Student: take an assessment</h2>
+    <ol>
+        <li>Find the assessment in <strong>Published assessments</strong> and review its description, number of questions, duration, marks, and attempts remaining. A test scheduled to open later shows its opening time and cannot be started early.</li>
+        <li>Select <strong>View instructions &amp; start</strong> when the assessment is open. A scheduled test appears with its opening time, but cannot be started early. Confirm to begin the countdown.</li>
+        <li>Choose one answer for the current question. Answers are saved automatically.</li>
+        <li>Use <strong>Previous</strong> and <strong>Next</strong>, or the numbered question palette, to move between questions. The palette indicates answered and unanswered questions.</li>
+        <li>Your saved selections are restored if you refresh the page or resume an unfinished attempt. Time continues to pass while you are away.</li>
+        <li>Use the clear-answer control if you want to remove a selection. Check the answered/unanswered indicators before finishing.</li>
+        <li>Select <strong>Submit test</strong> and confirm submission. When the countdown reaches zero, the attempt is submitted automatically.</li>
+    </ol>
+    <div class="callout warning">Do not close the browser expecting the timer to pause. The server validates the deadline; expired attempts are finalized when the system receives the next request.</div>
+
+    <h2>8. View a result</h2>
+    <ol>
+        <li>After submission, open the result shown for the attempt, or find it under <strong>Recent attempts</strong> on your dashboard.</li>
+        <li>The result shows the score, total marks, percentage, correct answers, incorrect answers, unanswered questions, and pass/fail status.</li>
+        <li>Students can view only their own results. Correct answers are not exposed during an active test.</li>
+    </ol>
+
+    <h2>9. Sign out and account access</h2>
+    <ul>
+        <li>Use the navigation's <strong>Sign out</strong> option when finished, especially on a shared computer.</li>
+        <li>An administrator can deactivate a student account. Deactivated users cannot continue using protected pages until reactivated.</li>
+        <li>Student registration creates student accounts only. The first administrator is created using the command in Section 4.</li>
+    </ul>
+
+    <h2>10. Troubleshooting</h2>
+    <table>
+        <thead><tr><th>Problem</th><th>What to check</th></tr></thead>
+        <tbody>
+            <tr><td>Page does not load</td><td>Start Apache; confirm the folder is <code>C:\xampp\htdocs\online_test</code>; check for a port conflict and Apache's XAMPP logs.</td></tr>
+            <tr><td>Database connection error</td><td>Start MySQL, import the schema, and verify database name, user, password, and port in <code>config\database.php</code>.</td></tr>
+            <tr><td>Cannot sign in as admin</td><td>Create the admin with the command in Section 4. Check the email spelling and confirm that the account is active.</td></tr>
+            <tr><td>No assessment is listed</td><td>Ask the administrator to publish it and check its start/end dates and remaining attempt availability.</td></tr>
+            <tr><td>Assessment will not publish</td><td>Confirm the configured question count matches the actual questions and their marks add up to the total marks.</td></tr>
+            <tr><td>Answers or timer behave unexpectedly</td><td>Enable JavaScript and cookies, use one consistent hostname (for example, <code>localhost</code>), and check that MySQL and Apache remain running.</td></tr>
+            <tr><td>PHP extension error</td><td>In PowerShell, run <code>C:\xampp\php\php.exe -m</code> and confirm <code>PDO</code> and <code>pdo_mysql</code> are enabled.</td></tr>
+        </tbody>
+    </table>
+    <p>For diagnostics, check the XAMPP Control Panel logs and <code>C:\xampp\apache\logs\error.log</code>. Do not enable displayed PHP errors on a public server.</p>
+
+    <h2>11. Security and deployment notes</h2>
+    <ul>
+        <li>Use this default configuration only for isolated local development. For a public deployment, use HTTPS, a strong database password, a least-privilege database account, and production PHP/Apache settings.</li>
+        <li>Never share administrator credentials or expose configuration files, database exports, or logs publicly.</li>
+        <li>Back up the database regularly before making operational changes.</li>
+    </ul>
+    <footer>Online Test Management System · Local XAMPP user manual · Project folder: <code>C:\xampp\htdocs\online_test</code></footer>
+</main>
+</body>
+</html>

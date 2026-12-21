@@ -1,0 +1,6 @@
+{
+    "require": {
+        "ext-zip": "*",
+        "phpoffice/phpword": "^1.3"
+    }
+}

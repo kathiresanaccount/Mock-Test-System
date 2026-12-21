@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site User Manual | Online Test Management System</title>
+<style>
+    :root { --ink:#17243b; --muted:#52627a; --blue:#185adb; --pale:#eef4ff; --line:#dce4ef; --green:#157347; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#edf1f6; font:15px/1.58 "Segoe UI",Arial,sans-serif; }
+    main { max-width:860px; margin:28px auto; padding:54px 64px; background:#fff; box-shadow:0 8px 32px #17243b18; }
+    h1,h2,h3 { color:var(--ink); line-height:1.22; }
+    h1 { margin:9px 0 12px; font-size:35px; }
+    h2 { margin:30px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); font-size:23px; break-after:avoid; }
+    h3 { margin:20px 0 7px; font-size:17px; break-after:avoid; }
+    p { margin:8px 0 12px; }
+    ol,ul { padding-left:25px; }
+    li { margin:6px 0; padding-left:3px; }
+    code { padding:2px 5px; border-radius:3px; background:#f0f3f8; font:13px Consolas,"Courier New",monospace; overflow-wrap:anywhere; }
+    .hero { margin-bottom:22px; padding-bottom:24px; border-bottom:3px solid var(--blue); }
+    .eyebrow { color:var(--blue); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .subtitle { color:var(--muted); font-size:18px; }
+    .role { display:inline-block; margin:8px 0; padding:5px 10px; border-radius:20px; color:var(--green); background:#e9f6ef; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+    .callout { margin:14px 0; padding:13px 16px; border-left:4px solid var(--blue); border-radius:4px; background:var(--pale); break-inside:avoid; }
+    .warning { border-left-color:#bd7800; background:#fff7e6; }
+    .step { color:var(--blue); font-weight:700; }
+    .page-break { break-before:page; }
+    table { width:100%; margin:12px 0; border-collapse:collapse; }
+    th,td { padding:9px 11px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:var(--pale); }
+    tr { break-inside:avoid; }
+    footer { margin-top:28px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+    @media print {
+        @page { size:A4; margin:17mm; }
+        body { background:#fff; font-size:10.5pt; }
+        main { max-width:none; margin:0; padding:0; box-shadow:none; }
+        li,.callout { break-inside:avoid; }
+        a { color:inherit; text-decoration:none; }
+    }
+</style>
+</head>
+<body>
+<main>
+    <header class="hero">
+        <div class="eyebrow">Site guide · Student and administrator accounts</div>
+        <h1>Online Test Management System</h1>
+        <p class="subtitle">Step-by-step user manual</p>
+        <p><strong>Website:</strong> <a href="http://localhost/online_test/">http://localhost/online_test/</a><br>
+        <strong>Audience:</strong> Students (client-side accounts) and administrators</p>
+    </header>
+
+    <h2>Before you begin</h2>
+    <ul>
+        <li>Open the website address provided by your organization. For the local XAMPP site, use <code>http://localhost/online_test/</code>.</li>
+        <li>Use a current browser with JavaScript and cookies enabled.</li>
+        <li>Students create their own student accounts from the site. Administrators sign in with an admin account created by the system operator.</li>
+    </ul>
+    <div class="callout warning"><strong>Account types:</strong> The public registration page creates student accounts only. It does not create administrator accounts. If you need admin access, contact the person responsible for setting up the site.</div>
+
+    <div class="page-break"></div>
+    <div class="role">Student / client account</div>
+    <h2>Part A — Student: create an account and sign in</h2>
+    <ol>
+        <li>Open the site home page.</li>
+        <li>Select <strong>Create student account</strong> or open <code>http://localhost/online_test/student/register.php</code>.</li>
+        <li>Enter your full name and email address.</li>
+        <li>Create a password with at least 12 characters and enter it again in the confirmation box.</li>
+        <li>Select <strong>Create account</strong>. If the email is already registered, sign in with that account instead.</li>
+        <li>Open <code>http://localhost/online_test/student/login.php</code> and enter your email and password.</li>
+        <li>Select <strong>Sign in as student</strong>. Your student dashboard opens after successful sign-in.</li>
+    </ol>
+    <div class="callout">Keep your password private. If your account is inactive or you cannot sign in, contact an administrator; the site does not provide a public password-reset workflow.</div>
+
+    <h2>Part A — Find an assessment</h2>
+    <ol>
+        <li>On <strong>My dashboard</strong>, review the <strong>Published assessments</strong> list. Tests scheduled to open later remain visible with their opening time.</li>
+        <li>Read the assessment title and description. Check its question count, duration, total marks, and attempts remaining. Duration can include seconds by entering fractional minutes (for example, 16.25 minutes is 16 minutes 15 seconds).</li>
+        <li>If a test has not reached its start time, its start button remains disabled until the displayed time. If no test appears, it may not be published or its availability window may have ended.</li>
+        <li>Select <strong>View instructions &amp; start</strong> when you are ready. Confirm the prompt to begin.</li>
+    </ol>
+
+    <h2>Part A — Take the test</h2>
+    <ol>
+        <li>After starting, the timer begins. Read the question and choose one answer.</li>
+        <li>Your selection is saved automatically. Wait for the save status to confirm before moving away from a question.</li>
+        <li>Use <strong>Next</strong> and <strong>Previous</strong>, or the numbered question palette, to move through the assessment.</li>
+        <li>The palette shows which questions have answers and which remain unanswered. Select any number to return to that question.</li>
+        <li>Use the clear-answer control if you want to remove the selected option. Check the palette again afterward.</li>
+        <li>You may refresh the page or resume an unfinished attempt; saved answers are restored. The timer continues while you are away.</li>
+        <li>When you are ready, select <strong>Submit test</strong>. Review the confirmation prompt and confirm submission.</li>
+        <li>If time reaches zero, the attempt is submitted automatically. Do not rely on closing the browser to pause the timer.</li>
+    </ol>
+    <div class="callout warning"><strong>Before submitting:</strong> Check the answered/unanswered indicators. Submission is final; a submitted attempt cannot be reopened.</div>
+
+    <h2>Part A — View your result</h2>
+    <ol>
+        <li>After submission, view the result page, or return to your dashboard and find the attempt under <strong>Recent attempts</strong>.</li>
+        <li>Select <strong>Result</strong> beside a completed attempt.</li>
+        <li>Review your percentage, pass status, score out of total marks, correct answers, incorrect answers, and unanswered questions.</li>
+        <li>If the administrator enabled answer review, check each question's status, your answer, correct answer, and any explanation. If review is disabled, answers remain hidden.</li>
+        <li>If question reporting is enabled, select <strong>Report Question</strong>, choose a reason, add optional comments, and send the report. Check the report status and administrator resolution note on your result or dashboard.</li>
+        <li>Use <strong>Back to dashboard</strong> to return to available assessments and your attempt history.</li>
+    </ol>
+    <p class="small">Only you can open your own student result pages. Correct answers are not shown while taking a test.</p>
+
+    <div class="page-break"></div>
+    <div class="role">Administrator account</div>
+    <h2>Part B — Administrator: sign in and use the dashboard</h2>
+    <ol>
+        <li>Open <code>http://localhost/online_test/admin/login.php</code> and sign in with your administrator email and password. Student credentials are rejected on this page.</li>
+        <li>The administrator navigation provides <strong>Dashboard</strong>, <strong>Assessments</strong>, <strong>Question bank</strong>, <strong>Word import</strong>, <strong>Students</strong>, <strong>Results</strong>, and <strong>Question reports</strong>.</li>
+        <li>Use the dashboard to review counts for tests, students, questions, and attempts, and to see recent attempts.</li>
+        <li>Use <strong>Sign out</strong> when finished, especially on a shared device.</li>
+    </ol>
+    <div class="callout">For an initial local installation, the site operator must create the first administrator through the secure setup command. Do not use the student registration form for administrator access.</div>
+
+    <h2>Part B — Create a test (assessment)</h2>
+    <ol>
+        <li>Select <strong>Tests</strong> in the navigation.</li>
+        <li>In <strong>Create assessment draft</strong>, enter a title and clear instructions/description.</li>
+        <li>Set the duration in minutes, the number of questions, total marks, pass percentage, and attempt limit.</li>
+        <li>Choose whether to publish results, correct answers, explanations, and question reporting for students.</li>
+        <li>Leave the status as <strong>Draft</strong> while preparing the assessment.</li>
+        <li>Optionally choose the start and end dates/times. Leave these blank if there is no scheduled availability window.</li>
+        <li>Select <strong>Create draft</strong>. The assessment appears in the list.</li>
+    </ol>
+
+    <h2>Part B — Add and check questions</h2>
+    <ol>
+        <li>Find the assessment in the list and select <strong>Questions</strong>.</li>
+        <li>Enter the question text and all four answer options (A, B, C, and D).</li>
+        <li>Choose the correct option, add an optional explanation, set the marks for the question, and set its order number. Use the preview control to inspect the question and answer key.</li>
+        <li>Select <strong>Add question</strong>. Repeat until all questions are entered.</li>
+        <li>For bulk preparation, choose <strong>Word import</strong>, select the assessment, upload a DOCX formatted like the template on that page, review the preview, and confirm. Imported questions are assigned 1 mark each.</li>
+        <li>Check the configured question count and add the marks for all questions. The count must exactly equal the assessment's question count, and the marks must equal its total marks.</li>
+        <li>Correct question wording/options before the first student starts. Once an attempt exists, question content changes are locked. An audited answer-key correction made through a report applies only to future attempts; previous scores and answer-review snapshots are preserved.</li>
+    </ol>
+
+    <h2>Part B — Publish the assessment</h2>
+    <ol>
+        <li>Return to <strong>Tests</strong> and select <strong>Edit</strong> for the prepared assessment.</li>
+        <li>Set status to <strong>Published</strong> and save.</li>
+        <li>If publishing is rejected, read the message and check the number of questions and total marks. Complete any missing questions or correct the settings, then try again.</li>
+        <li>Published assessments are visible to eligible students only while their availability window is open.</li>
+        <li>To stop new students from taking an assessment, edit it and set its status to <strong>Inactive</strong>. Existing attempts and results remain recorded.</li>
+        <li>Turn off result publication to withhold results from students; turn it on again when ready. Correct-answer and explanation review have separate controls.</li>
+    </ol>
+
+    <h2>Part B — Review question reports</h2>
+    <ol>
+        <li>Open <strong>Question reports</strong> and filter Pending, Under Review, or Resolved reports.</li>
+        <li>Update a report status and add a resolution note. Resolving notifies the student in their dashboard.</li>
+        <li>If the answer key is incorrect, use the audited correction form. The correction affects future attempts only; finalized marks and answer snapshots remain unchanged.</li>
+        <li>On the Results page, select <strong>Responses</strong> for an attempt-level review or choose <strong>Export CSV</strong> to download all matching results.</li>
+        <li>From an attempt's Responses page, an administrator may adjust a submitted official score. A reason is mandatory, the score/pass change is audit logged, and the student is notified.</li>
+    </ol>
+
+    <h2>Part B — Import questions from Word</h2>
+    <ol>
+        <li>Open <code>C:\xampp\php\php.ini</code>, uncomment <code>extension=zip</code>, save the file, and restart Apache. Confirm PHP CLI also loads ZIP.</li>
+        <li>Install Composer for Windows if it is not already installed.</li>
+        <li>Open PowerShell and run <code>cd C:\xampp\htdocs\online_test</code>, then <code>composer install</code>. This installs PHPWord, which is required to read DOCX documents.</li>
+        <li>In the admin sidebar, open <strong>Word import</strong>, choose an assessment with no attempts, and select the DOCX file (maximum 5 MB).</li>
+        <li>Use the required document layout shown on the import page: numbered question, options labeled A-D, <code>Correct Answer: A</code>, and optional <code>Explanation: ...</code>.</li>
+        <li>Review the preview and validation messages. Cancel and correct the Word file if needed, or select <strong>Confirm and import all questions</strong>.</li>
+        <li>Imported questions receive 1 mark each. Confirm their question count and adjust the assessment total marks before publishing.</li>
+    </ol>
+
+    <h2>Part B — Manage student accounts</h2>
+    <ol>
+        <li>Select <strong>Students</strong> in the navigation.</li>
+        <li>Search by student name or email address and select <strong>Search</strong>.</li>
+        <li>Review the student's name, email, registration date, and account status.</li>
+        <li>Select <strong>Deactivate</strong> to block future access, or <strong>Activate</strong> to restore access.</li>
+        <li>Deactivation does not delete the student's account or past results. A deactivated student cannot use protected pages until reactivated.</li>
+    </ol>
+
+    <h2>Part B — Review assessment results</h2>
+    <ol>
+        <li>Select <strong>Results</strong> in the navigation.</li>
+        <li>Search by student name, email, or assessment title.</li>
+        <li>Optionally filter by <strong>Submitted</strong> or <strong>In progress</strong>, then select <strong>Apply</strong>.</li>
+        <li>Review the attempt status, score, percentage, correct/incorrect/unanswered totals, and pass outcome.</li>
+        <li>Use the page links at the bottom of the table to view additional results.</li>
+    </ol>
+
+    <h2>Quick help</h2>
+    <table>
+        <thead><tr><th>What you see</th><th>Next step</th></tr></thead>
+        <tbody>
+            <tr><td>Student cannot see a test</td><td>Check that it is Published, the availability dates include the current time, and the student account is active.</td></tr>
+            <tr><td>Test cannot be published</td><td>Make the actual question count equal the configured count and make question marks sum to total marks.</td></tr>
+            <tr><td>Question controls are locked</td><td>The assessment already has an attempt. Questions cannot be changed after students start.</td></tr>
+            <tr><td>Student reached attempt limit</td><td>Review the attempt limit in the test settings and the student's attempt history.</td></tr>
+            <tr><td>Student cannot sign in</td><td>Check email/password and account activation. Ask the administrator for help; public password reset is not available.</td></tr>
+            <tr><td>Page or save request fails</td><td>Refresh once, confirm the network/browser session is active, and contact the site administrator if the issue persists.</td></tr>
+        </tbody>
+    </table>
+    <footer>Online Test Management System · Student and administrator site user manual · Local site: <code>http://localhost/online_test/</code></footer>
+</main>
+</body>
+</html>
